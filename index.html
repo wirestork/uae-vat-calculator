@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE VAT Calculator</title><meta name="description" content="Add 5% VAT to a price or remove it from one. Free, no data stored."><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UAE VAT Calculator","description":"Add 5% VAT to a price or remove it from one.","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}</script>
+
+<style>
+:root{--night:#0b1437;--deep:#070d26;--gold:#e9bd63;--brass:#a8793a;--em:#0f6b57;--sand:#f2dfb8;--ink:#24180b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.55 Outfit,system-ui,sans-serif;color:var(--sand);min-height:100vh;overflow-x:hidden;
+background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' fill='none' stroke='%23e9bd63' stroke-opacity='.11'%3E%3Cpath d='M20 20h40v40H20zM40 12l28 28-28 28-28-28zM0 40h12M68 40h12M40 0v12M40 68v12'/%3E%3C/svg%3E")}
+main{max-width:980px;margin:auto;padding:0 16px 140px;position:relative;z-index:1}
+h1,h2{font-family:'Cinzel Decorative',Georgia,serif;color:var(--gold);line-height:1.2}
+h1{text-align:center;font-size:clamp(1.6rem,5vw,2.7rem);margin:.2em 0}h2{font-size:1.15rem}
+header{text-align:center;padding-top:96px}.ar{font:700 1.7rem Amiri,serif;color:var(--sand)}
+.moon{background:none;border:0;cursor:pointer;width:64px;height:64px;border-radius:50%;box-shadow:inset -16px 6px 0 0 var(--gold)}
+.lantern{position:fixed;top:0;width:34px;transform-origin:top center;animation:sway 5s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+.lantern.l{left:4vw}.lantern.r{right:4vw;animation-delay:-2.5s}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.arches{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:28px}
+.arch{font:inherit;color:var(--sand);cursor:pointer;border:2px solid var(--gold);border-radius:160px 160px 18px 18px;padding:56px 18px 28px;background:linear-gradient(#14245c,var(--night));box-shadow:inset 0 0 0 6px var(--night),inset 0 0 0 7px var(--brass);transition:transform .25s,box-shadow .25s}
+.arch.sa{background:linear-gradient(#12735e,#08382f)}.arch:hover{transform:translateY(-8px)}.arch b{display:block;font:700 1.35rem 'Cinzel Decorative',Georgia,serif;color:var(--gold)}
+.arch[aria-pressed=true]{box-shadow:inset 0 0 0 6px var(--night),inset 0 0 0 9px var(--gold),0 0 34px #e9bd6366}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:28px;align-items:start}@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--sand);color:var(--ink);border-radius:120px 120px 18px 18px;border:2px solid var(--brass);padding:52px 22px 24px;box-shadow:0 0 0 5px var(--night),0 0 0 6px var(--gold)}
+.card h2{color:#6d4a17;text-align:center;margin-top:0}
+label{display:block;margin:12px 0 0;font-weight:600}small{display:block;font-weight:400;opacity:.78}
+input,select{width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid var(--brass);border-radius:10px;background:#fffaf0;color:var(--ink)}
+input[type=checkbox]{width:auto;margin-right:8px}
+:focus-visible{outline:3px solid #ff9f43;outline-offset:2px}
+.total{text-align:center;font:700 clamp(1.8rem,6vw,2.6rem) 'Cinzel Decorative',Georgia,serif;color:#0b5c4a;margin:4px 0;overflow-wrap:anywhere}
+.yay{text-align:center;font-size:1.2rem;font-weight:600;margin:0}.center{text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.93rem}td{padding:6px 0;border-bottom:1px dashed var(--brass);vertical-align:top}td:last-child{text-align:right;padding-left:8px;white-space:nowrap}
+.note{background:#fff3d6;border-left:4px solid var(--brass);padding:8px 12px;border-radius:6px;margin:10px 0}
+a{color:var(--gold)}.card a{color:#0b5c4a}
+.spark{position:fixed;top:-24px;color:var(--gold);pointer-events:none;z-index:3;animation:fall 2.2s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.dunes{position:fixed;bottom:0;left:0;width:100%;height:110px;pointer-events:none;z-index:0;opacity:.8}
+section.info{margin-top:34px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg class="lantern l" viewBox="0 0 40 150" aria-hidden="true"><path d="M20 0v70" stroke="#a8793a" stroke-width="2"/><path d="M20 70l13 16H7z M7 86h26l-4 36H11z M11 122h18l-9 14z" fill="#e9bd63"/><path d="M13 90h14l-3 28h-8z" fill="#fff3b0"/></svg>
+<svg class="lantern r" viewBox="0 0 40 150" aria-hidden="true"><path d="M20 0v45" stroke="#a8793a" stroke-width="2"/><path d="M20 45l13 16H7z M7 61h26l-4 36H11z M11 97h18l-9 14z" fill="#e9bd63"/><path d="M13 65h14l-3 28h-8z" fill="#7fe0c0"/></svg>
+<svg class="dunes" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70Q200 10 430 70T1000 50V110H0z" fill="#a8793a" opacity=".35"/><path d="M0 95Q300 45 600 92T1000 85V110H0z" fill="#e9bd63" opacity=".28"/></svg>
+<main><header><div class="ar" lang="ar" dir="rtl">مرحباً</div><h1>UAE VAT Calculator</h1><p>Add 5% VAT to a price or remove it from one.</p></header>
+<div class="grid"><form class="card" id="form" onsubmit="return false"><h2>Your figures</h2>
+<label>Amount (AED)<input name="amount" type="number" min="0" step="any" inputmode="decimal" value="1000"></label>
+<label>What to do<select name="mode"><option selected>add VAT</option><option>remove VAT</option></select></label>
+<label>VAT rate, %<input name="rate" type="number" min="0" step="any" inputmode="decimal" value="5"></label></form><div class="card" id="result" aria-live="polite"></div></div>
+<section class="info" style="overflow-wrap:anywhere"><h2>How this is worked out</h2><p>Add: net × 1.05. Remove: gross ÷ 1.05. Zero-rated and exempt supplies differ.</p>
+<p><strong>Disclaimer:</strong> an estimate for general information, not financial or legal advice. Confirm with your bank, adviser or the relevant authority. Nothing you type leaves your browser.</p>
+<p><a href="https://wirestork.com" rel="noopener">Built by Wirestork</a></p></section></main>
+<script>
+const emi = (p, rate, n) => { const r = rate / 1200; return r ? p * r / (1 - Math.pow(1 + r, -n)) : p / n; };
+const aed = v => 'AED ' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const pct = v => v.toFixed(2) + '%';
+const loan = (p, rate, years, head) => { const n = Math.round(years * 12); if (!(p > 0 && n > 0)) return { error: 'Enter an amount above zero and a term.' }; const m = emi(p, rate, n); return { head, value: aed(m), n: m, rows: [['Amount borrowed', aed(p)], ['Number of instalments', String(n)], ['Total repaid', aed(m * n)], ['Total interest', aed(m * n - p)]] }; };
+function payoff(bal, monthly, pay, promo) { let paid = 0, interest = 0, m = 0; while (bal > 0.005 && m < 600) { const i = bal * (m < (promo || 0) ? 0 : monthly / 100); if (m >= (promo || 0) && pay <= i) return null; const x = Math.min(pay, bal + i); bal += i - x; paid += x; interest += i; m++; } return bal > 0.005 ? null : { m, paid, interest }; }
+
+const calc = v => { if (!(v.amount >= 0)) return { error: 'Enter an amount.' }; const net = v.mode === 'add VAT' ? v.amount : v.amount / (1 + v.rate / 100), tax = net * v.rate / 100; return { head: v.mode === 'add VAT' ? 'Total with VAT' : 'Price before VAT', value: aed(v.mode === 'add VAT' ? net + tax : net), n: v.mode === 'add VAT' ? net + tax : net, rows: [['Net', aed(net)], ['VAT', aed(tax)], ['Gross', aed(net + tax)]] }; };
+const form = document.getElementById('form');
+function run() {
+  const v = {}; for (const el of form.elements) v[el.name] = el.type === 'number' ? (el.value === '' ? (el.name === 'nisab' || el.name === 'price' ? NaN : 0) : Number(el.value)) : el.value;
+  const bad = Object.values(v).some(x => typeof x === 'number' && x < 0), r = bad ? { error: 'Use 0 or more.' } : calc(v);
+  document.getElementById('result').innerHTML = r.error ? '<h2>Result</h2><p class="center">' + r.error + '</p>'
+    : '<p class="yay">' + r.head + '</p><p class="total">' + r.value + '</p><table>' + r.rows.map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('') + '</table>';
+}
+form.addEventListener('input', run); run();
+</script></body></html>
