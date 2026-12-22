@@ -27,5 +27,4 @@ Download `index.html` and open it in a browser, or serve the folder with any sta
 
 **Is the result official?** No. It is an estimate, not financial or legal advice.
 
----
-Built by [Wirestork](https://wirestork.com).
+Use it online: https://wirestork.github.io/uaecalculators/uae-vat-calculator
